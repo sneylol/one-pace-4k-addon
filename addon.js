@@ -113,6 +113,138 @@ function loadMetadata() {
 }
 loadMetadata();
 
+// ── Subtitle Syncing & Conversion ──────────────────────────
+let SUBTITLE_FILES = [];
+const subRegex = /^\[One Pace\]\[(.*?)\] (.*?) (\d+) \[(.*?)\](?: (.*?))?\.ass$/;
+const LANG_MAP = {
+    "Deutsch": "German",
+    "Espanol": "Spanish",
+    "Italian": "Italian",
+    "Arabic": "Arabic",
+    "Portuguese": "Portuguese",
+    "French": "French",
+    "English": "English"
+};
+
+function normalizeLang(lang) {
+    return LANG_MAP[lang] || lang;
+}
+
+async function syncSubtitlesList() {
+    // Attempt local cache load first
+    try {
+        const localCachePath = path.join(__dirname, "final_subs.json");
+        if (fs.existsSync(localCachePath)) {
+            SUBTITLE_FILES = JSON.parse(fs.readFileSync(localCachePath, "utf8"));
+            log("INFO", `Loaded ${SUBTITLE_FILES.length} cached subtitle files from final_subs.json`);
+        }
+    } catch (e) {
+        log("ERROR", `Failed to load cached final_subs.json: ${e.message}`);
+    }
+
+    try {
+        log("INFO", "Syncing latest subtitles file list from GitHub...");
+        const res = await axios.get("https://api.github.com/repos/one-pace/one-pace-public-subtitles/contents/main/Release/Final%20Subs", {
+            headers: { "User-Agent": "OnePace4K-Addon" },
+            timeout: 10000
+        });
+        if (Array.isArray(res.data)) {
+            SUBTITLE_FILES = res.data;
+            fs.writeFileSync(path.join(__dirname, "final_subs.json"), JSON.stringify(SUBTITLE_FILES, null, 2), "utf8");
+            log("INFO", `Synced ${SUBTITLE_FILES.length} subtitle files from GitHub.`);
+            return true;
+        }
+    } catch (e) {
+        log("WARN", `Could not sync subtitles list from GitHub (using cached/empty): ${e.message}`);
+    }
+    return SUBTITLE_FILES.length > 0;
+}
+syncSubtitlesList().catch(() => {});
+
+function findSubtitlesForEpisode(arcName, episodeNum) {
+    const normalizedArc = arcName.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const matches = [];
+    
+    for (const file of SUBTITLE_FILES) {
+        const m = file.name.match(subRegex);
+        if (m) {
+            const subArc = m[2];
+            const subEp = parseInt(m[3]);
+            const subRes = m[4];
+            const subLang = m[5] ? m[5].trim() : "English";
+            
+            const normalizedSubArc = subArc.toLowerCase().replace(/[^a-z0-9]/g, '');
+            
+            if (normalizedSubArc === normalizedArc && subEp === episodeNum) {
+                matches.push({
+                    name: file.name,
+                    downloadUrl: file.download_url,
+                    lang: subLang,
+                    res: subRes
+                });
+            }
+        }
+    }
+    return matches;
+}
+
+function assTimeToVtt(assTime) {
+    const parts = assTime.split(':');
+    if (parts.length < 3) return "00:00:00.000";
+    let h = parts[0];
+    let m = parts[1];
+    let sParts = parts[2].split('.');
+    let s = sParts[0];
+    let cs = sParts[1] || "00";
+    
+    h = h.padStart(2, '0');
+    m = m.padStart(2, '0');
+    s = s.padStart(2, '0');
+    let ms = cs.padEnd(3, '0').substring(0, 3);
+    
+    return `${h}:${m}:${s}.${ms}`;
+}
+
+function assToVtt(assContent) {
+    const lines = assContent.split(/\r?\n/);
+    let vtt = "WEBVTT\n\n";
+    let index = 1;
+    
+    for (const line of lines) {
+        if (line.startsWith("Dialogue:")) {
+            let commaCount = 0;
+            let splitIdx = -1;
+            for (let i = 0; i < line.length; i++) {
+                if (line[i] === ',') {
+                    commaCount++;
+                    if (commaCount === 9) {
+                        splitIdx = i;
+                        break;
+                    }
+                }
+            }
+            if (splitIdx === -1) continue;
+            
+            const meta = line.substring(0, splitIdx).split(',');
+            const textRaw = line.substring(splitIdx + 1);
+            
+            const start = assTimeToVtt(meta[1].trim());
+            const end = assTimeToVtt(meta[2].trim());
+            
+            let text = textRaw
+                .replace(/\{.*?\}/g, '')
+                .replace(/\\N/g, '\n')
+                .replace(/\\n/g, '\n')
+                .replace(/\\h/g, ' ')
+                .trim();
+                
+            vtt += `${index}\n${start} --> ${end}\n${text}\n\n`;
+            index++;
+        }
+    }
+    return vtt;
+}
+
 function formatDuration(seconds) {
     if (!seconds || seconds <= 0) return null;
     const h = Math.floor(seconds / 3600);
@@ -379,12 +511,12 @@ async function getRDStreamLink(rdApiKey, infoHash, fileIdx) {
 function buildManifest() {
     return {
         id: "community.onepace4k.v5",
-        version: "5.0.0",
+        version: "5.1.0",
         name: "One Pace 4K",
         description: "Stream One Pace in stunning 4K AI-upscaled quality via Real-Debrid.",
         logo: LOGO_URL,
         background: BACKGROUND_URL,
-        resources: ["catalog", "meta", "stream"],
+        resources: ["catalog", "meta", "stream", "subtitles"],
         types: ["series"],
         catalogs: [{ type: "series", id: "onepace_4k_catalog", name: "One Pace 4K" }],
         idPrefixes: ["op4k5_"],
@@ -551,7 +683,7 @@ const server = http.createServer(async (req, res) => {
     let rdApiKey = null;
     let routePath = pathname;
     const segments = pathname.split("/").filter(Boolean);
-    const knownRoutes = ["manifest.json", "catalog", "meta", "stream", "configure", "v5", "verify-key", "admin"];
+    const knownRoutes = ["manifest.json", "catalog", "meta", "stream", "configure", "v5", "verify-key", "admin", "subtitles"];
 
     if (segments.length > 0 && !knownRoutes.includes(segments[0])) {
         rdApiKey = segments[0];
@@ -566,6 +698,40 @@ const server = http.createServer(async (req, res) => {
         }
     }
 
+    // WebVTT Subtitle Conversion Endpoint
+    const vttMatch = routePath.match(/^\/subtitles\/v5\/(\d+)\/(\d+)\/([^/]+?)\.vtt$/);
+    if (vttMatch) {
+        const season = parseInt(vttMatch[1]);
+        const episodeNum = parseInt(vttMatch[2]);
+        const filename = decodeURIComponent(vttMatch[3]);
+        
+        const file = SUBTITLE_FILES.find(f => f.name === filename);
+        if (!file || !file.download_url) {
+            res.writeHead(404, { "Content-Type": "text/plain" });
+            res.end("Subtitle file not found");
+            return;
+        }
+        
+        try {
+            log("INFO", `[VTT] Fetching and converting subtitle: ${filename}`);
+            const githubRes = await axios.get(file.download_url, { timeout: 10000 });
+            const assContent = githubRes.data;
+            const vttContent = assToVtt(assContent);
+            
+            res.writeHead(200, {
+                "Content-Type": "text/vtt; charset=utf-8",
+                "Access-Control-Allow-Origin": "*",
+                "Cache-Control": "max-age=86400, public"
+            });
+            res.end(vttContent);
+        } catch (e) {
+            log("ERROR", `[VTT] Conversion failed for ${filename}: ${e.message}`);
+            res.writeHead(500, { "Content-Type": "text/plain" });
+            res.end("Internal server error during conversion");
+        }
+        return;
+    }
+
     // Admin reload endpoint
     if (routePath === "/admin/reload") {
         const token = parsedUrl.query.token;
@@ -575,10 +741,11 @@ const server = http.createServer(async (req, res) => {
             return;
         }
         const success = loadMetadata();
+        await syncSubtitlesList().catch(() => {});
         if (success) {
             const arcNames = ARCS.map(a => `${a.name} (S${a.season}, ${a.episodes.length} eps)`);
             log("INFO", `[Admin] Metadata reloaded: ${arcNames.join(", ")}`);
-            return sendJSON(res, { success: true, arcs: arcNames, totalEpisodes: ARCS.reduce((s, a) => s + a.episodes.length, 0) }, 0);
+            return sendJSON(res, { success: true, arcs: arcNames, totalEpisodes: ARCS.reduce((s, a) => s + a.episodes.length, 0), subtitlesCount: SUBTITLE_FILES.length }, 0);
         } else {
             return sendJSON(res, { success: false, error: "Failed to parse metadata.json" }, 0);
         }
@@ -622,12 +789,48 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
+    const subtitlesMatch = routePath.match(/^\/subtitles\/series\/([^/]+?)(?:\.json)?$/);
+    if (subtitlesMatch) {
+        const id = decodeURIComponent(subtitlesMatch[1]);
+        const parts = id.split(":");
+        const season = parseInt(parts[1]);
+        const episodeNum = parseInt(parts[2]);
+        
+        const arc = ARCS.find(a => a.season === season);
+        if (!arc) return sendJSON(res, { subtitles: [] }, 0);
+        
+        const matches = findSubtitlesForEpisode(arc.name, episodeNum);
+        const subtitles = [];
+        
+        for (const match of matches) {
+            const langNormalized = normalizeLang(match.lang);
+            const fileUrl = match.downloadUrl;
+            
+            // 1. WebVTT format (Universal compatibility)
+            const vttUrl = `${BASE_URL}/subtitles/v5/${season}/${episodeNum}/${encodeURIComponent(match.name)}.vtt`;
+            subtitles.push({
+                id: `op4k_sub_vtt_${season}_${episodeNum}_${match.lang.toLowerCase()}`,
+                url: vttUrl,
+                lang: langNormalized
+            });
+
+            // 2. ASS format (Styling preservation, desktop-optimized)
+            subtitles.push({
+                id: `op4k_sub_ass_${season}_${episodeNum}_${match.lang.toLowerCase()}`,
+                url: fileUrl,
+                lang: `${langNormalized} (ASS Styling)`
+            });
+        }
+        
+        return sendJSON(res, { subtitles }, 0);
+    }
+
     res.writeHead(404, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ error: "Not found" }));
 });
 
 server.listen(PORT, () => {
-    log("INFO", `One Pace 4K Addon v5.0.0 running on port ${PORT}`);
+    log("INFO", `One Pace 4K Addon v5.1.0 running on port ${PORT}`);
     log("INFO", `Internal URL: http://localhost:${PORT}`);
     log("INFO", `Arcs loaded: ${ARCS.length} (${ARCS.reduce((s, a) => s + a.episodes.length, 0)} episodes)`);
     if (ADMIN_TOKEN) log("INFO", "Admin endpoint enabled at /admin/reload");
