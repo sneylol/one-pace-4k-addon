@@ -1,0 +1,286 @@
+[
+  {
+    "season": 1,
+    "name": "Enies Lobby",
+    "infoHash": "eaea089c6c02ae22efb21b56ca5467139117f2ab",
+    "episodes": [
+      {
+        "num": 1,
+        "title": "Enies Lobby 01",
+        "chapters": "375-376",
+        "fileIdx": 22,
+        "size": "8.04 GB",
+        "duration": "26 min",
+        "overview": "Enies Lobby \u2014 Episode 1. Covers manga chapters 375-376."
+      },
+      {
+        "num": 2,
+        "title": "Enies Lobby 02",
+        "chapters": "376-378",
+        "fileIdx": 1,
+        "size": "6.43 GB",
+        "duration": "18 min",
+        "overview": "Enies Lobby \u2014 Episode 2. Covers manga chapters 376-378."
+      },
+      {
+        "num": 3,
+        "title": "Enies Lobby 03",
+        "chapters": "379-380",
+        "fileIdx": 2,
+        "size": "6.41 GB",
+        "duration": "23 min",
+        "overview": "Enies Lobby \u2014 Episode 3. Covers manga chapters 379-380."
+      },
+      {
+        "num": 4,
+        "title": "Enies Lobby 04",
+        "chapters": "381-382",
+        "fileIdx": 3,
+        "size": "7.57 GB",
+        "duration": "25 min",
+        "overview": "Enies Lobby \u2014 Episode 4. Covers manga chapters 381-382."
+      },
+      {
+        "num": 5,
+        "title": "Enies Lobby 05",
+        "chapters": "383-385",
+        "fileIdx": 4,
+        "size": "8.94 GB",
+        "duration": "25 min",
+        "overview": "Enies Lobby \u2014 Episode 5. Covers manga chapters 383-385."
+      },
+      {
+        "num": 6,
+        "title": "Enies Lobby 06",
+        "chapters": "385-387",
+        "fileIdx": 5,
+        "size": "6.18 GB",
+        "duration": "29 min",
+        "overview": "Enies Lobby \u2014 Episode 6. Covers manga chapters 385-387."
+      },
+      {
+        "num": 7,
+        "title": "Enies Lobby 07",
+        "chapters": "388-390",
+        "fileIdx": 6,
+        "size": "7.73 GB",
+        "duration": "28 min",
+        "overview": "Enies Lobby \u2014 Episode 7. Covers manga chapters 388-390."
+      },
+      {
+        "num": 8,
+        "title": "Enies Lobby 08",
+        "chapters": "391-393",
+        "fileIdx": 7,
+        "size": "7.29 GB",
+        "duration": "31 min",
+        "overview": "Enies Lobby \u2014 Episode 8. Covers manga chapters 391-393."
+      },
+      {
+        "num": 9,
+        "title": "Enies Lobby 09",
+        "chapters": "394-396",
+        "fileIdx": 8,
+        "size": "10.33 GB",
+        "duration": "31 min",
+        "overview": "Enies Lobby \u2014 Episode 9. Covers manga chapters 394-396."
+      },
+      {
+        "num": 10,
+        "title": "Enies Lobby 10",
+        "chapters": "397-398",
+        "fileIdx": 9,
+        "size": "5.82 GB",
+        "duration": "21 min",
+        "overview": "Enies Lobby \u2014 Episode 10. Covers manga chapters 397-398."
+      },
+      {
+        "num": 11,
+        "title": "Enies Lobby 11",
+        "chapters": "399-400",
+        "fileIdx": 10,
+        "size": "7.37 GB",
+        "duration": "27 min",
+        "overview": "Enies Lobby \u2014 Episode 11. Covers manga chapters 399-400."
+      },
+      {
+        "num": 12,
+        "title": "Enies Lobby 12",
+        "chapters": "401-402",
+        "fileIdx": 11,
+        "size": "4.96 GB",
+        "duration": "21 min",
+        "overview": "Enies Lobby \u2014 Episode 12. Covers manga chapters 401-402."
+      },
+      {
+        "num": 13,
+        "title": "Enies Lobby 13",
+        "chapters": "403-404",
+        "fileIdx": 12,
+        "size": "6.59 GB",
+        "duration": "24 min",
+        "overview": "Enies Lobby \u2014 Episode 13. Covers manga chapters 403-404."
+      },
+      {
+        "num": 14,
+        "title": "Enies Lobby 14",
+        "chapters": "405-406",
+        "fileIdx": 13,
+        "size": "5.80 GB",
+        "duration": "20 min",
+        "overview": "Enies Lobby \u2014 Episode 14. Covers manga chapters 405-406."
+      },
+      {
+        "num": 15,
+        "title": "Enies Lobby 15",
+        "chapters": "407-408",
+        "fileIdx": 14,
+        "size": "5.69 GB",
+        "duration": "23 min",
+        "overview": "Enies Lobby \u2014 Episode 15. Covers manga chapters 407-408."
+      },
+      {
+        "num": 16,
+        "title": "Enies Lobby 16",
+        "chapters": "409-411",
+        "fileIdx": 15,
+        "size": "7.11 GB",
+        "duration": "26 min",
+        "overview": "Enies Lobby \u2014 Episode 16. Covers manga chapters 409-411."
+      },
+      {
+        "num": 17,
+        "title": "Enies Lobby 17",
+        "chapters": "412-413",
+        "fileIdx": 16,
+        "size": "5.95 GB",
+        "duration": "21 min",
+        "overview": "Enies Lobby \u2014 Episode 17. Covers manga chapters 412-413."
+      },
+      {
+        "num": 18,
+        "title": "Enies Lobby 18",
+        "chapters": "414-415",
+        "fileIdx": 17,
+        "size": "5.54 GB",
+        "duration": "19 min",
+        "overview": "Enies Lobby \u2014 Episode 18. Covers manga chapters 414-415."
+      },
+      {
+        "num": 19,
+        "title": "Enies Lobby 19",
+        "chapters": "416-418",
+        "fileIdx": 18,
+        "size": "8.38 GB",
+        "duration": "31 min",
+        "overview": "Enies Lobby \u2014 Episode 19. Covers manga chapters 416-418."
+      },
+      {
+        "num": 20,
+        "title": "Enies Lobby 20",
+        "chapters": "419-420",
+        "fileIdx": 19,
+        "size": "7.41 GB",
+        "duration": "26 min",
+        "overview": "Enies Lobby \u2014 Episode 20. Covers manga chapters 419-420."
+      },
+      {
+        "num": 21,
+        "title": "Enies Lobby 21",
+        "chapters": "421-422",
+        "fileIdx": 20,
+        "size": "7.36 GB",
+        "duration": "24 min",
+        "overview": "Enies Lobby \u2014 Episode 21. Covers manga chapters 421-422."
+      },
+      {
+        "num": 22,
+        "title": "Enies Lobby 22",
+        "chapters": "423-424",
+        "fileIdx": 21,
+        "size": "7.28 GB",
+        "duration": "26 min",
+        "overview": "Enies Lobby \u2014 Episode 22. Covers manga chapters 423-424."
+      },
+      {
+        "num": 23,
+        "title": "Enies Lobby 23",
+        "chapters": "425-427",
+        "fileIdx": 0,
+        "size": "10.87 GB",
+        "duration": "34 min",
+        "overview": "Enies Lobby \u2014 Episode 23. Covers manga chapters 425-427."
+      },
+      {
+        "num": 24,
+        "title": "Enies Lobby 24",
+        "chapters": "428-429",
+        "fileIdx": 23,
+        "size": "8.14 GB",
+        "duration": "33 min",
+        "overview": "Enies Lobby \u2014 Episode 24. Covers manga chapters 428-429."
+      },
+      {
+        "num": 25,
+        "title": "Enies Lobby 25",
+        "chapters": "430",
+        "fileIdx": 24,
+        "size": "5.71 GB",
+        "duration": "16 min",
+        "overview": "Enies Lobby \u2014 Episode 25. Covers manga chapters 430."
+      }
+    ]
+  },
+  {
+    "season": 2,
+    "name": "Post-Enies Lobby",
+    "infoHash": "5e5189144237bd6ca7cc8deb76384233c1394066",
+    "episodes": [
+      {
+        "num": 1,
+        "title": "Post-Enies Lobby 01",
+        "chapters": "431-432",
+        "fileIdx": 1,
+        "size": "7.17 GB",
+        "duration": null,
+        "overview": "Post-Enies Lobby \u2014 Episode 1. Covers manga chapters 431-432."
+      },
+      {
+        "num": 2,
+        "title": "Post-Enies Lobby 02",
+        "chapters": "433-435",
+        "fileIdx": 0,
+        "size": "9.62 GB",
+        "duration": null,
+        "overview": "Post-Enies Lobby \u2014 Episode 2. Covers manga chapters 433-435."
+      },
+      {
+        "num": 3,
+        "title": "Post-Enies Lobby 03",
+        "chapters": "436-437",
+        "fileIdx": 2,
+        "size": "7.40 GB",
+        "duration": null,
+        "overview": "Post-Enies Lobby \u2014 Episode 3. Covers manga chapters 436-437."
+      },
+      {
+        "num": 4,
+        "title": "Post-Enies Lobby 04",
+        "chapters": "438-439",
+        "fileIdx": 3,
+        "size": "9.22 GB",
+        "duration": null,
+        "overview": "Post-Enies Lobby \u2014 Episode 4. Covers manga chapters 438-439."
+      },
+      {
+        "num": 5,
+        "title": "Post-Enies Lobby 05",
+        "chapters": "440-441",
+        "fileIdx": 4,
+        "size": "6.75 GB",
+        "duration": null,
+        "overview": "Post-Enies Lobby \u2014 Episode 5. Covers manga chapters 440-441."
+      }
+    ]
+  }
+]
