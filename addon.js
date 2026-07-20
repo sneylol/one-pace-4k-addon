@@ -789,7 +789,7 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    const subtitlesMatch = routePath.match(/^\/subtitles\/series\/([^/]+?)(?:\.json)?$/);
+    const subtitlesMatch = routePath.match(/^\/subtitles\/series\/([^/]+?)(?:\/.*)?$/);
     if (subtitlesMatch) {
         const id = decodeURIComponent(subtitlesMatch[1]);
         const parts = id.split(":");
