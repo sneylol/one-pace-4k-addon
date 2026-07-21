@@ -496,6 +496,17 @@ async function handleStream(type, id, rdApiKey) {
             }
         }
 
+        // P2P Torrent stream (works without Real-Debrid)
+        const dur = episode.duration || "";
+        const durStr = dur ? ` · ${dur}` : "";
+        streams.push({
+            name: "One Pace 4K",
+            title: `▶ ${episode.title}\n🎬 2160p · AI Upscaled · English Subs\n📦 ${episode.size}${durStr} · Ch. ${episode.chapters}\n🌐 P2P Torrent`,
+            infoHash: arc.infoHash,
+            fileIdx: episode.fileIdx,
+            behaviorHints: { bingeGroup: `onepace4k-p2p-s${season}` }
+        });
+
         return { streams };
     }
     return { streams: [] };
